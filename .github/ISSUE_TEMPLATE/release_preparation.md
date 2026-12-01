@@ -35,5 +35,4 @@ assignees: ""
 - [ ] Verify version consistency across the library and its dependencies.
 
 ## Release Notes
-_Insert the content of the release notes for the new version_
-<!-- Add release-specific information, breaking changes or migration notes here. -->
+<!-- Insert the content of the release notes, breaking changes or migration notes for the new version here. -->
