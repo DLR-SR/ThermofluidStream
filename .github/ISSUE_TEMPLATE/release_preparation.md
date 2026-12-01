@@ -2,7 +2,7 @@
 name: Prepare New Release
 about: Checklist for preparing a new ThermofluidStream library release
 title: "[Release] TFS x.y.z"
-labels: ["release"]
+labels: ["announcement"]
 assignees: ""
 ---
 
