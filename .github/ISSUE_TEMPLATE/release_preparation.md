@@ -15,7 +15,7 @@ assignees: ""
 ## Release preparation checklist
 
 ### Version and documentation
-- [ ] Create release notes in the ThermofluidStream library.
+- [ ] Create release notes in the ThermofluidStream library (`ThermofluidStream.UsersGuide.ReleaseNotes`).
 - [ ] Increase the library version according to semantic versioning.
 - [ ] Update the library version in the Dymola library manager script: `ThermofluidStream/Resources/Scripts/Dymola/libraryinfo.mos`.
 
