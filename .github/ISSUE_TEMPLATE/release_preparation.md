@@ -40,5 +40,10 @@ assignees: ""
 
 - [ ] Verify version consistency across the library and its dependencies.
 
+### After the release
+
+- [ ] If the new TFS release introduced changes to existing regression reference files or new models requiring additional reference files, create a corresponding tag in ThermofluidStream-Regression to mark the reference files associated with this TFS release.
+- [ ] Update the table in the `ThermofluidStream-Regression` README to include the new TFS release tag and, if applicable, the corresponding `ThermofluidStream-Regression` tag. 
+
 ## Release Notes
 <!-- Insert the content of the release notes, breaking changes or migration notes for the new version here. -->
