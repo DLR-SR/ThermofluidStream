@@ -18,11 +18,14 @@ assignees: ""
 - [ ] Create release notes in the ThermofluidStream library (`ThermofluidStream.UsersGuide.ReleaseNotes`).
 - [ ] Increase the library version according to semantic versioning.
 - [ ] Update the library version in the Dymola library manager script: `ThermofluidStream/Resources/Scripts/Dymola/libraryinfo.mos`.
+- [ ] Update the **News** section in the README file with the release highlights and delete the previous highlights. If other sections should be changed, update them accordingly.
+- [ ] Update the library version and release date in the citation file `CITATION.cff`
 
 ### Dependencies and metadata
 
 - [ ] Check compatibility with `TILMediaWrapper` and update the TFS library version in `TILMediaWrapper/package.mo`.
-- [ ] Update Modelon Impact metadata in `.impact/project.json`
+- [ ] If the MSL version changed, update the `Modelica` `versionSpecifier` in `.impact/project.json`.
+- [ ] If the MSL version changed, update the Modelica version in `TILMediaWrapper/package.mo` and check for compatibility.
 
 ### Model conversion
 
