@@ -32,7 +32,9 @@ assignees: ""
 
 ### Final checks
 
-- [ ] Run regression tests and verify tool compatibility.
+- [ ] Run regression tests and verify compatibility with the latest version of Dymola.
+- [ ] Run regression tests and verify compatibility with the latest version of OpenModelica.
+
 - [ ] Verify version consistency across the library and its dependencies.
 
 ## Release Notes
