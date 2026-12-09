@@ -27,6 +27,7 @@ assignees: ""
 ### Model conversion
 
 - [ ] Check whether a conversion script is required.
+- [ ] If not required, add `noneFromVersion="x.y.z"` in `package ThermofluidStream annotation(conversion())`
 - [ ] If required, implement and include the conversion script.
 
 ### Final checks
