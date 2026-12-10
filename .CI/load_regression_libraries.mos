@@ -17,8 +17,3 @@ end if;
 if getVersion(Modelica) <> "4.1.0" or getVersion(Complex) <> "4.1.0" then
   exit(1);
 end if;
-simulate(ThermofluidStream.Examples.SimpleStream, stopTime=100, numberOfIntervals=1000);
-print(getErrorString());
-if not regularFileExists("ThermofluidStream.Examples.SimpleStream_res.mat") then
-  exit(1);
-end if;

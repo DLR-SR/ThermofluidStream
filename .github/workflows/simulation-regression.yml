@@ -10,9 +10,13 @@ permissions:
 
 jobs:
   compare:
-    name: SimpleStream regression
+    name: Regression group ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +27,7 @@ jobs:
           repository: DLR-SR/ThermoFluidStream-Regression
           ref: f0b342070eb93bce29ddeb1443742ddaa99245a0 # v1.4.0, valid for TFS 1.4.1
           path: reference
-          sparse-checkout: ReferenceData/ThermofluidStream.Examples.SimpleStream_ref.mat
+          sparse-checkout: ReferenceData
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -32,17 +36,26 @@ jobs:
           ref: 8ae3d35c24e519cb2996cab20f3b13daf2b0c50a # v4.1.0
           path: msl
           persist-credentials: false
-      - name: Simulate SimpleStream with OpenModelica 1.27.1
-        run: |
-          mkdir results
-          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/results \
-            -v "$PWD/tfs:/repo:ro" -v "$PWD/msl:/msl:ro" -v "$PWD/results:/results" -w /results \
-            openmodelica/openmodelica@sha256:ac9a0223e69b8055d444b42f58ccb9680342b56848c68b81385bf83d7c0ba824 \
-            omc /repo/.CI/simpleStream.mos
-      - name: Compare trajectories with the release reference
+      - name: Run regression models
         run: |
           python3 -m venv "$RUNNER_TEMP/compare"
           "$RUNNER_TEMP/compare/bin/pip" install scipy==1.15.3
-          "$RUNNER_TEMP/compare/bin/python" tfs/.CI/compare_simple_stream.py \
-            reference/ReferenceData/ThermofluidStream.Examples.SimpleStream_ref.mat \
-            results/ThermofluidStream.Examples.SimpleStream_res.mat
+          "$RUNNER_TEMP/compare/bin/python" tfs/.CI/regression.py reference/ReferenceData msl \
+            --shard ${{ matrix.shard }} --shards 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-group-${{ matrix.shard }}
+          path: regression-report.json
+          if-no-files-found: error
+
+  regression:
+    name: Simulation regression
+    needs: compare
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all regression groups to pass
+        env:
+          GROUP_RESULT: ${{ needs.compare.result }}
+        run: test "$GROUP_RESULT" = success
