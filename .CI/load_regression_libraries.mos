@@ -1,0 +1,19 @@
+if not loadFile("/msl/Complex.mo") then
+  print(getErrorString());
+  exit(1);
+end if;
+if not loadFile("/msl/ModelicaServices/package.mo") then
+  print(getErrorString());
+  exit(1);
+end if;
+if not loadFile("/msl/Modelica/package.mo") then
+  print(getErrorString());
+  exit(1);
+end if;
+if not loadFile("/repo/ThermofluidStream/package.mo") then
+  print(getErrorString());
+  exit(1);
+end if;
+if getVersion(Modelica) <> "4.1.0" or getVersion(Complex) <> "4.1.0" then
+  exit(1);
+end if;
